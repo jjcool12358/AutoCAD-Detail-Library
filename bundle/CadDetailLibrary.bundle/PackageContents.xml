@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ApplicationPackage
+    SchemaVersion="1.0"
+    AutodeskProduct="AutoCAD"
+    ProductCode="{7E3A9C21-5B4D-4F88-9A12-8C6E4D2F1099}"
+    Name="AutoCAD 通用大样图库管理器"
+    Description="支持 AutoCAD 2018~2026 的通用结构大样图库管理插件（真彩预览、智能批量入库、适用条件管理、ZIP 团队分享）"
+    Author="jjcool12358"
+    AppVersion="1.0.0">
+
+  <CompanyDetails Name="AutoCAD-Detail-Library" />
+
+  <RuntimeRequirements
+      OS="Win64"
+      Platform="AutoCAD*"
+      SeriesMin="R22.0"
+      SupportPath="./Contents" />
+
+  <!-- AutoCAD 2018 ~ 2024 (.NET Framework 4.8) -->
+  <Components Description="AutoCAD 2018-2024 (.NET 4.8)">
+    <RuntimeRequirements OS="Win64" Platform="AutoCAD*" SeriesMin="R22.0" SeriesMax="R24.3" />
+    <ComponentEntry
+        AppName="CadDetailLibraryNet48"
+        ModuleName="./Contents/Windows/net48/CadDetailLibrary.dll"
+        AppDescription="通用大样图库管理模块 (.NET 4.8)"
+        LoadOnAutoCADStartup="False"
+        LoadOnCommandInvocation="True"
+        AppType=".NET">
+      <Commands GroupName="CADDETAILLIBRARY">
+        <Command Global="CTLIB" Local="CTLIB" />
+      </Commands>
+    </ComponentEntry>
+  </Components>
+
+  <!-- AutoCAD 2025 ~ 2026+ (.NET 8) -->
+  <Components Description="AutoCAD 2025-2026+ (.NET 8)">
+    <RuntimeRequirements OS="Win64" Platform="AutoCAD*" SeriesMin="R25.0" />
+    <ComponentEntry
+        AppName="CadDetailLibraryNet8"
+        ModuleName="./Contents/Windows/net8/CadDetailLibrary.dll"
+        AppDescription="通用大样图库管理模块 (.NET 8)"
+        LoadOnAutoCADStartup="False"
+        LoadOnCommandInvocation="True"
+        AppType=".NET">
+      <Commands GroupName="CADDETAILLIBRARY">
+        <Command Global="CTLIB" Local="CTLIB" />
+      </Commands>
+    </ComponentEntry>
+  </Components>
+</ApplicationPackage>

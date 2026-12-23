@@ -1,0 +1,10 @@
+bin/
+obj/
+artifacts/
+dist/
+.vs/
+*.user
+*.suo
+*.log
+Library/User/
+library-settings.json
